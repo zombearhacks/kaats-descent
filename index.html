@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#170709">
+  <title>Kaalia's Descent</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23170709'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='12' transform='rotate(20 16 16)' fill='%23fff1c4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+</head>
+<body>
+  <canvas id="game" aria-label="Play area"></canvas>
+
+  <div id="hud" hidden>
+    <div class="xprow"><span id="lvl">Lv 1</span><div class="bar xp"><i id="xpFill"></i></div></div>
+    <div class="top">
+      <div class="left">
+        <div class="bar hp"><i id="hpFill"></i><span id="hpTxt"></span></div>
+        <div id="feathers" aria-label="Wing feathers"></div>
+        <div class="align" aria-hidden="true"><i id="alignMark"></i></div>
+        <div class="small" id="alignTxt"></div>
+      </div>
+      <div class="clock"><div id="time">0:00</div><div class="small" id="kills"></div></div>
+      <div class="right">
+        <span id="ember" class="ember">0</span>
+        <button class="icon-btn" id="musBtn" aria-label="Toggle sound">♪</button>
+        <button class="icon-btn" id="pauseBtn" aria-label="Pause">❚❚</button>
+      </div>
+    </div>
+    <div id="boss" hidden><div id="bossName"></div><div class="bar boss"><i id="bossFill"></i></div></div>
+  </div>
+  <div id="combo" hidden><b id="comboN"></b><span id="comboL"></span><div class="bar"><i id="comboT"></i></div></div>
+  <div id="build" hidden></div>
+  <button id="dashBtn" hidden aria-label="Dash"><span>DASH</span><small>Space</small></button>
+  <div id="banner" role="status" aria-live="polite"></div>
+
+  <div id="ov">
+    <section id="pMenu" class="panel">
+      <p class="eyebrow">An endless descent</p>
+      <h1>Kaalia's <span>Descent</span></h1>
+      <div class="hero">
+        <canvas id="heroCv" width="220" height="220"></canvas>
+        <div>
+          <p class="lore">Her feet were broken in the fall. A demon offered her wings again, beautiful ones. She signed. He laughed, and gave her <em>these</em>.</p>
+          <p class="lore">Three feathers of her true wings are hidden in the pits below. She is going to take them back.</p>
+          <p id="skinLine" class="small"></p>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button id="bStart" class="cta">Descend</button>
+        <button id="bSkins" class="ghost">Aspects</button>
+        <button id="bShop" class="ghost">Altar of Embers <b id="menuEmber"></b></button>
+        <button id="bBargains" class="ghost">Bargains</button>
+      </div>
+      <ul class="how">
+        <li><b>Move</b><span>WASD / arrows, or drag anywhere</span></li>
+        <li><b>Dash</b><span>Space or Shift, or the Dash button. You can't be hurt mid-dash.</span></li>
+        <li><b>Attack</b><span>Automatic. Your build is the skill.</span></li>
+        <li><b>Combos</b><span>Hellfire + Angelfire on one foe = Purgatory. Curses chain on death. Frozen foes shatter. Humbled foes can be stomped.</span></li>
+      </ul>
+      <p id="record" class="small"></p>
+      <div class="btnrow tiny">
+        <button id="bExport" class="link">Export save</button>
+        <button id="bImport" class="link">Import save</button>
+        <button id="bWipe" class="link">Erase save</button>
+        <input id="fImport" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+
+    <section id="pSkins" class="panel wide" hidden>
+      <p class="eyebrow">Aspects</p>
+      <h2>Who descends tonight?</h2>
+      <div id="skinGrid" class="grid"></div>
+      <div class="btnrow"><button class="ghost back">Back</button><span class="ember" id="skinEmber"></span></div>
+    </section>
+
+    <section id="pShop" class="panel wide" hidden>
+      <p class="eyebrow">Altar of Embers</p>
+      <h2>Burn what you carried out</h2>
+      <p class="small">Permanent boons for every future descent.</p>
+      <div id="shopGrid" class="grid shop"></div>
+      <div class="btnrow"><button class="ghost back">Back</button><span class="ember" id="shopEmber"></span></div>
+    </section>
+
+    <section id="pBargains" class="panel wide" hidden>
+      <p class="eyebrow">Bargains</p>
+      <h2>Malzeth is always hiring</h2>
+      <p class="small">Sign any of these to make every descent harder and better paid. Tear them up whenever you like.</p>
+      <div id="bargainGrid" class="grid shop"></div>
+      <div class="btnrow"><button class="ghost back">Back</button></div>
+    </section>
+
+    <section id="pLevel" class="panel wide" hidden>
+      <p class="eyebrow" id="lvEyebrow">Level 2</p>
+      <h2 id="lvTitle">Choose your sin</h2>
+      <div id="cards" class="cards"></div>
+      <div class="btnrow"><button id="bReroll" class="ghost">Reroll</button><button id="bSkip" class="ghost">Skip</button></div>
+    </section>
+
+    <section id="pChest" class="panel" hidden>
+      <p class="eyebrow" id="chestEyebrow">Reliquary</p>
+      <h2 id="chestTitle">It opens</h2>
+      <div id="chestList" class="buildlist"></div>
+      <div class="btnrow"><button id="bChest" class="cta">Take it</button></div>
+    </section>
+
+    <section id="pPause" class="panel" hidden>
+      <p class="eyebrow">Paused</p>
+      <h2>A moment's hover</h2>
+      <div id="pauseBuild" class="buildlist"></div>
+      <div class="btnrow"><button id="bResume" class="cta">Resume</button><button id="bQuit" class="ghost">Abandon descent</button></div>
+    </section>
+
+    <section id="pWin" class="panel" hidden>
+      <p class="eyebrow">The bargain is void</p>
+      <h2>Malzeth the Deceiver is dead</h2>
+      <p>He died wearing her wings. She took them off him herself. Hell is still full, though, and she is not tired yet.</p>
+      <div class="btnrow"><button id="bEndless" class="cta">Keep fighting</button><button id="bClaim" class="ghost">Claim victory</button></div>
+    </section>
+
+    <section id="pOver" class="panel" hidden>
+      <p class="eyebrow" id="overEyebrow">The descent ends</p>
+      <h2 id="overTitle">Hell keeps her, for now</h2>
+      <dl class="stats" id="overStats"></dl>
+      <p id="overNote" class="small"></p>
+      <div class="btnrow"><button id="bAgain" class="cta">Descend again</button><button id="bOverShop" class="ghost">Altar</button><button id="bOverMenu" class="ghost">Menu</button></div>
+    </section>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
