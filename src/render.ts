@@ -1,6 +1,6 @@
 import { EN } from './data';
 import { joy } from './input';
-import { circle, drawDrake, drawEnemy, drawKaalia, glow, liftH } from './sprites';
+import { circle, drawDrake, drawEnemy, drawKaat, glow, liftH } from './sprites';
 import { G, bargain, dormant, halfH, halfW, pas, skin, view } from './state';
 import { TAU, clamp, rand } from './util';
 import { flailR, haloBlades, mirrorClones } from './weapons';
@@ -290,12 +290,12 @@ function drawPlayer(t: number): void {
   for (const c of mirrorClones()) {
     glow(ctx, c.x, c.y, 46, '#6a4cff', 0.6);
     ctx.save(); ctx.translate(c.x, c.y); ctx.scale(-sz, sz); ctx.globalAlpha = 0.6;
-    drawKaalia(ctx, { t: t + 1, pal: SHADOW, asc: null, wingK: 0, face: p.face, moving: p.moving, dash: false, shield: 0 });
+    drawKaat(ctx, { t: t + 1, pal: SHADOW, asc: null, wingK: 0, face: p.face, moving: p.moving, dash: false, shield: 0 });
     ctx.restore(); ctx.globalAlpha = 1;
   }
   ctx.save(); ctx.translate(p.x, p.y); ctx.scale(sz, sz);
   if (p.dashT > 0) ctx.rotate(p.ddx * 0.35);
-  drawKaalia(ctx, { t, pal: skin().pal, asc: G.ascended, wingK: G.ascended ? clamp(G.ascAnim / 1.4, 0.05, 1) : 0, face: p.face, moving: p.moving, dash: p.dashT > 0, shield: p.shield });
+  drawKaat(ctx, { t, pal: skin().pal, asc: G.ascended, wingK: G.ascended ? clamp(G.ascAnim / 1.4, 0.05, 1) : 0, face: p.face, moving: p.moving, dash: p.dashT > 0, shield: p.shield });
   ctx.restore();
   ctx.globalAlpha = 1;
   if (G.weapons.flail) {

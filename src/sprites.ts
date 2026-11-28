@@ -63,9 +63,9 @@ function eyes(g: Ctx, x: number, y: number, s: number, col: string): void {
   circle(g, -x, y, s); circle(g, x, y, s);
 }
 
-export interface KaaliaOpts { t: number; pal: Palette; asc: Form; wingK: number; face: number; moving: number; dash: boolean; shield: number }
+export interface KaatOpts { t: number; pal: Palette; asc: Form; wingK: number; face: number; moving: number; dash: boolean; shield: number }
 
-export function drawKaalia(g: Ctx, o: KaaliaOpts): void {
+export function drawKaat(g: Ctx, o: KaatOpts): void {
   const { t, pal, asc } = o, sway = (Math.sin(t * 2.4) * 1.5 + o.moving * 3) * o.face;
   g.save();
   // She cannot stand on those feet, so she never touches the ground: a constant, tired hover.

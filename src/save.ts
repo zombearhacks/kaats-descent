@@ -1,5 +1,7 @@
 // Persistent meta-progression. localStorage is the store; JSON export/import is the backup path.
-const KEY = 'kaalias-descent-save-v1';
+const KEY = 'kaats-descent-save-v1';
+/** Pre-rename key. One-time migration only; the one intentional leftover of the old name. */
+const LEGACY_KEY = 'kaalias-descent-save-v1';
 
 export interface Save {
   v: 1;
@@ -45,7 +47,16 @@ function sanitize(raw: unknown): Save {
   };
 }
 
+function migrateLegacy(): void {
+  try {
+    const old = localStorage.getItem(LEGACY_KEY);
+    if (old !== null && localStorage.getItem(KEY) === null) localStorage.setItem(KEY, old);
+    if (old !== null) localStorage.removeItem(LEGACY_KEY);
+  } catch { /* storage blocked: nothing to migrate */ }
+}
+
 function load(): Save {
+  migrateLegacy();
   try { return sanitize(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch { return defaults(); }
 }
 

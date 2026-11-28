@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4.169.0/config-schema.json",
+  "name": "kaats-descent",
+  "compatibility_date": "2026-11-01",
+  // Static assets only (vite build output). No worker code.
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "kaat.mmcclary.dev", "custom_domain": true }],
+  "workers_dev": false
+}

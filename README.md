@@ -1,8 +1,8 @@
-# Kaalia's Descent
+# Kaat's Descent
 
-A Vampire Survivors-style browser game. Kaalia, a fallen angel with broken feet, was tricked by a demon into a pair of imp wings. She fights through an endless hell to win back three feathers of her real ones.
+A Vampire Survivors-style browser game. Kaat, a fallen angel with broken feet, was tricked by a demon into a pair of imp wings. She fights through an endless hell to win back three feathers of her real ones.
 
-![Ascended Kaalia stopping time against Malzeth](docs/screenshot.png)
+![Ascended Kaat stopping time against Malzeth](docs/screenshot.png)
 
 ## Run it
 
@@ -48,9 +48,9 @@ pnpm build      # static site in dist/, deployable to any static host
 
 Decisions are recorded in `docs/adr/`.
 
-## Before any public release
+## Name
 
-"Kaalia" is a Magic: The Gathering character owned by Wizards of the Coast. Rename her (strings in `index.html` and `src/data.ts`) before publishing or monetizing.
+Renamed in November 2026 to remove third-party IP. Saves under the old localStorage key are migrated automatically on first load (`src/save.ts`).
 
 ## License
 

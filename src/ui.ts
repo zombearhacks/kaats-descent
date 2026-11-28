@@ -3,7 +3,7 @@ import { BARGAINS, COMBO_TIERS, EN, MAX_WLV, NEEDS_TEXT, PASSIVES, PassiveId, SH
 import { sfx } from './audio';
 import type { Choice, Summary } from './game';
 import { exportSave, importSave, persist, save, wipeSave } from './save';
-import { drawIcon, drawKaalia } from './sprites';
+import { drawIcon, drawKaat } from './sprites';
 import { G, maxDash, needFeathers } from './state';
 import { fmtTime } from './util';
 
@@ -37,7 +37,7 @@ function portrait(c: HTMLCanvasElement, skinId: string, asc: 'seraph' | 'fallen'
   g.clearRect(0, 0, c.width, c.height);
   const s = c.width / 62;
   g.translate(c.width / 2, c.height * 0.56); g.scale(s, s);
-  drawKaalia(g, { t: 0.4, pal: SKINS[skinId].pal, asc, wingK: 1, face: 1, moving: 0, dash: false, shield: 0 });
+  drawKaat(g, { t: 0.4, pal: SKINS[skinId].pal, asc, wingK: 1, face: 1, moving: 0, dash: false, shield: 0 });
 }
 
 export function show(id: string | null): void {
@@ -283,7 +283,7 @@ export function initUI(h: UIHandlers): void {
   $('bExport').onclick = () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([exportSave()], { type: 'application/json' }));
-    a.download = 'kaalias-descent-save.json';
+    a.download = 'kaats-descent-save.json';
     a.click();
     URL.revokeObjectURL(a.href);
   };
